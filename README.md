@@ -40,6 +40,41 @@ It is a rule in the source, not a doubt about the picture. [Every letter gets a 
 
 What is left are values that could be real: 14:10 read as 16:10, 6850 as 6350.
 
+**5. On the faded pages, a small blur before reading helps more than anything about the score.** Measured on 25 December, two story pages and two pages of values, 1,600 words. The treatments come from [Tesseract's guide](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) and from the answers to [a much read question](https://stackoverflow.com/questions/9480013). The list was written before the first result:
+
+| Before reading | Faded | Phone picture | Clean | Faded: words not found | Faded: read where nothing is |
+|---|---|---|---|---|---|
+| nothing | 7.9 % | 97.7 % | 100.0 % | 412 | 4192 |
+| 1.5 times as big | 3.9 % | 97.9 % | 100.0 % | 31 | 20310 |
+| 1.5 times as big, sharpened | 5.8 % | 98.1 % | 100.0 % | 21 | 17387 |
+| contrast stretched | 7.8 % | 97.6 % | 100.0 % | 424 | 4186 |
+| Gaussian blur | 99.1 % | 98.6 % | 100.0 % | 1 | 1 |
+| median blur | 92.8 % | 97.3 % | 99.4 % | 18 | 52 |
+| bilateral filter | 99.2 % | 98.6 % | 100.0 % | 0 | 0 |
+| denoised | 97.9 % | 98.3 % | 100.0 % | 0 | 0 |
+| black and white | 1.1 % | 95.0 % | 99.6 % | 454 | 4420 |
+| Gaussian blur, black and white | 98.4 % | 95.3 % | 99.5 % | 0 | 0 |
+| median blur, black and white | 91.8 % | 93.6 % | 97.4 % | 15 | 49 |
+| bilateral filter, black and white | 98.4 % | 95.0 % | 99.8 % | 0 | 0 |
+| Gaussian blur, black and white by area | 18.2 % | 38.6 % | 99.6 % | 231 | 5115 |
+| Tesseract's setting thresholding_method=2 | 69.5 % | 97.9 % | 100.0 % | 4 | 9 |
+
+One page of 500 words with other grain. The first number is the spread of the grain (standard deviation, out of 255), ink and paper are 68 apart. Blur 13 and the stronger denoising were added after I had seen the other columns:
+
+| Grain | Untouched | Blur 5 | Blur 9 | Blur 13 | Bilateral | Pillow, radius 1 | Denoised, h=40 |
+|---|---|---|---|---|---|---|---|
+| none | 500 | 500 | 493 | 488 | 500 | 500 | 281 |
+| 6, one pixel wide | 500 | 500 | 495 | 488 | 500 | 500 | 276 |
+| 12, one pixel wide | 487 | 500 | 496 | 487 | 500 | 500 | 274 |
+| 18, one pixel wide | 78 | 498 | 493 | 476 | 496 | 497 | 237 |
+| 30, one pixel wide | 36 | 394 | 418 | 375 | 378 | 380 | 168 |
+| 6, two pixels wide | 500 | 499 | 494 | 482 | 499 | 499 | 269 |
+| 18, two pixels wide | 59 | 174 | 307 | 239 | 321 | 201 | 179 |
+| 6, three pixels wide | 496 | 499 | 491 | 477 | 496 | 499 | 247 |
+| 18, three pixels wide | 12 | 46 | 42 | 25 | 66 | 42 | 105 |
+
+[faded/](faded) has the scripts and all results. The advice to sharpen gives numbers for GIMP; I used them in OpenCV, which may count the radius in another way.
+
 So: set the line on your own pages, one for each kind of field, check the form first, and count the words.
 
 ## How it was done
@@ -55,15 +90,22 @@ npx playwright install chromium
 node run.js      # draws and reads the pages, about four minutes, writes results.json
 node report.js   # all tables
 npm test
+
+cd faded         # result 5, after run.js
+pip install -r requirements.txt
+python fix.py    # treats the pages
+node read.js     # reads them, about 25 minutes, most of it for the grainy ones
+node limits.js   # other grain
 ```
 
-A second run gave the same `results.json`, byte for byte.
+A second run gave the same `results.json`, byte for byte. In `faded/results.json` everything but the seconds is the same.
 
 ## Limits
 
 - The pages are drawn by a program. Nobody wrote by hand and nothing was printed or scanned. Your numbers will differ, the ceiling won't.
 - One line of text after another, no tables or forms. The values stand in running lines.
 - Tesseract is not made for handwriting. The handwriting font is here to see what the number does when reading gets hard.
-- Nothing was cleaned up before reading. I didn't measure how much that would help on the faded pages.
+- In results 1 to 4 nothing was cleaned up before reading. Result 5 is about that.
+- The grain is made by a program too: a new value for every pixel, or for every 2 x 2 or 3 x 3 pixels. A real scan also has shadows, folds and stains. I didn't measure those.
 
 AI tools helped me write the code and this text. The code is under the MIT License.
