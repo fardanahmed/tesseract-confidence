@@ -1,0 +1,20 @@
+{
+  "name": "tesseract-confidence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "How often is Tesseract right when it says it is 95 % sure? Measured word by word.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "text": "node text.js",
+    "start": "node run.js",
+    "report": "node report.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/tinos": "^5.3.1",
+    "playwright": "^1.66.1",
+    "tesseract.js": "^7.0.0"
+  }
+}
