@@ -40,7 +40,7 @@ It is a rule in the source, not a doubt about the picture. [Every letter gets a 
 
 What is left are values that could be real: 14:10 read as 16:10, 6850 as 6350.
 
-**5. On the faded pages, a small blur before reading helps more than anything about the score.** Measured on 25 December, two story pages and two pages of values, 1,600 words. The treatments come from [Tesseract's guide](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) and from the answers to [a much read question](https://stackoverflow.com/questions/9480013). The list was written before the first result:
+**5. On the faded pages, a small blur before reading helps more than anything about the score.** Measured on 25 December: faded and phone on two story pages and two pages of values, 1,600 words, clean on one of each, 800 words. The treatments come from [Tesseract's guide](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) and from the answers to [a much read question](https://stackoverflow.com/questions/9480013). The list was written before the first result:
 
 | Before reading | Faded | Phone picture | Clean | Faded: words not found | Faded: read where nothing is |
 |---|---|---|---|---|---|
